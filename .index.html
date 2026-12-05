@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحة القبول</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding-top: 100px;
+    }
+    button {
+      background: #1877f2;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 10px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    video {
+      width: 90%;
+      max-width: 400px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>أهلاً بك 👋</h1>
+  <p>اضغط قبول للسماح بتشغيل الكاميرا</p>
+
+  <button onclick="startCamera()">قبول</button>
+
+  <video id="camera" autoplay playsinline></video>
+
+  <script>
+    async function startCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false
+        });
+
+        document.getElementById("camera").srcObject = stream;
+      } catch (error) {
+        alert("لم يتم السماح باستخدام الكاميرا");
+      }
+    }
+  </script>
+
+</body>
+</html>
